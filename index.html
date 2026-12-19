@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>FitStreak | Student Activity Tracker</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#18263a;--text:#eef4ff;--muted:#9aabc3;--line:#293951;--mint:#62e6bd;--blue:#7aa7ff;--orange:#ffbd69;--red:#ff7f87}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#203b5b 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:24px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--mint),#72a7ff);display:grid;place-items:center;color:#071521;font-size:24px;font-weight:900}.brand h1{font-size:22px;margin:0;letter-spacing:-.5px}.brand p{margin:1px 0;color:var(--muted);font-size:12px}.pill{border:1px solid #35506a;border-radius:30px;padding:7px 12px;color:var(--mint);font-size:12px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(115deg,#172b40,#152237 65%,#18384a);margin-bottom:18px}.hero h2{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:0 0 8px}.hero p{margin:0;color:#b7c7dc;max-width:590px}.hero .orb{font-size:54px;filter:drop-shadow(0 8px 20px #62e6bd55)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:14px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:5px}.stat small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.card{margin-bottom:15px}.card h3{margin:0 0 14px;font-size:17px}.sub{color:var(--muted);font-size:12px;margin-top:-9px;margin-bottom:14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:11px}label{display:block;color:#c5d2e4;font-size:12px;margin-bottom:5px}input,select{width:100%;background:#0d1726;color:var(--text);border:1px solid #344760;border-radius:10px;padding:11px;font:inherit;min-width:0}input:focus,select:focus{outline:2px solid #62e6bd66;border-color:var(--mint)}.full{grid-column:1/-1}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--mint);color:#071a1a;font-weight:750;cursor:pointer}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#263b54;color:var(--text);border:1px solid #3b526c}.btn.danger{background:#442a38;color:#ffc4c8;border:1px solid #70404e}.btn.small{padding:6px 9px;font-size:12px}
+.progress{height:12px;background:#26364b;border-radius:20px;overflow:hidden;margin:12px 0 7px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--mint),#82b7ff);border-radius:20px;transition:width .25s}.muted{color:var(--muted)}.alert{padding:11px 13px;border-radius:12px;background:#1d3540;border:1px solid #315867;margin:9px 0;color:#d8fff4;font-size:13px}.alert.warn{background:#3a2d20;border-color:#6a4a2b;color:#ffe1b8}.chart{display:flex;align-items:end;gap:12px;height:145px;padding:10px 4px 0;border-bottom:1px solid var(--line)}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px;min-width:0}.barfill{width:min(34px,70%);min-height:2px;background:linear-gradient(180deg,#7aa7ff,var(--mint));border-radius:8px 8px 2px 2px}.barcol b{font-size:10px;color:var(--muted);font-weight:500}.barcol small{font-size:10px;color:#dce8f8}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input,.tools select{flex:1;min-width:125px}.records{display:grid;gap:8px}.record{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px;background:#101a2a}.record strong{display:block;font-size:13px}.record small{color:var(--muted)}.record .actions{display:flex;gap:5px}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #3a4b62;border-radius:12px}.footer{text-align:center;color:#72839b;font-size:11px;padding:12px}.note{font-size:11px;color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{padding:19px}.hero .orb{font-size:38px}form{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.wrap{padding:15px 11px 35px}.grid{gap:8px}.stat,.card{padding:13px}.stat strong{font-size:23px}.brand h1{font-size:19px}.pill{font-size:10px}.record{align-items:flex-start}.record .actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">F</div><div><h1>FitStreak</h1><p>Small moves. Strong habits.</p></div></div>
+ <div class="pill">STUDENT WELLNESS TRACKER</div>
+</header>
+<section class="hero">
+ <div><h2>Make every move<br>count. <span style="color:var(--mint)">Every day.</span></h2><p>Track your activity, understand your weekly patterns and build a healthy movement habit at your own pace.</p></div>
+ <div class="orb" aria-hidden="true">🏃</div>
+</section>
+<div class="grid">
+ <div class="stat"><span>ACTIVE MINUTES · 7 DAYS</span><strong id="total">0</strong><small>minutes recorded</small></div>
+ <div class="stat"><span>ACTIVE DAYS · 7 DAYS</span><strong id="days">0 / 7</strong><small>days with movement</small></div>
+ <div class="stat"><span>WEEKLY GOAL</span><strong id="goalStat">300</strong><small>active minutes</small></div>
+ <div class="stat"><span>GOAL PROGRESS</span><strong id="percent">0%</strong><small id="remaining">300 min to go</small></div>
+</div>
+<div class="layout">
+ <main>
+  <section class="card">
+   <h3 id="formTitle">＋ Add an activity</h3><p class="sub">Log a movement session. All fields are required.</p>
+   <form id="activityForm">
+    <div><label for="date">Date</label><input id="date" type="date" required></div>
+    <div><label for="activity">Activity</label><select id="activity" required><option value="">Choose activity</option><option>Walking</option><option>Running</option><option>Cycling</option><option>Sports</option><option>Dancing</option><option>Yoga</option><option>Swimming</option><option>Other</option></select></div>
+    <div><label for="minutes">Active minutes</label><input id="minutes" type="number" min="1" max="1440" step="1" placeholder="e.g. 25" required></div>
+    <div><label for="energy">Energy after activity (1–5)</label><select id="energy" required><option value="">Choose rating</option><option value="1">1 · Very low</option><option value="2">2 · Low</option><option value="3">3 · Okay</option><option value="4">4 · Good</option><option value="5">5 · Great</option></select></div>
+    <div class="full" style="display:flex;gap:8px"><button class="btn" id="saveBtn" type="submit">Save activity</button><button class="btn secondary" id="cancelEdit" type="button" hidden>Cancel edit</button></div>
+   </form>
+   <p class="note">Your entries are saved in this browser on this device. No account is needed.</p>
+  </section>
+  <section class="card">
+   <h3>Activity history</h3><p class="sub">Newest records first. Search or filter your entries.</p>
+   <div class="tools"><input id="search" placeholder="Search activity…" aria-label="Search activity"><select id="filter"><option value="all">All activities</option><option>Walking</option><option>Running</option><option>Cycling</option><option>Sports</option><option>Dancing</option><option>Yoga</option><option>Swimming</option><option>Other</option></select><input id="from" type="date" aria-label="From date"><input id="to" type="date" aria-label="To date"></div>
+   <div id="records" class="records"><div class="empty">No activities yet. Add your first activity above.</div></div>
+  </section>
+ </main>
+ <aside>
+  <section class="card">
+   <h3>🎯 Weekly goal</h3><p class="sub">Choose a realistic active-minutes target.</p>
+   <label for="goal">Target minutes per week</label><input id="goal" type="number" min="1" max="10080" value="300">
+   <div class="progress"><div class="bar" id="progressBar"></div></div>
+   <div style="display:flex;justify-content:space-between;font-size:12px"><span id="progressText">0 of 300 min</span><span id="progressPct">0%</span></div>
+  </section>
+  <section class="card">
+   <h3>📊 This week by activity</h3><p class="sub">Active minutes in the last seven days.</p>
+   <div id="chart" class="chart"></div>
+  </section>
+  <section class="card">
+   <h3>💡 Smart coach alerts</h3><p class="sub">Helpful reminders based on your saved dates and goal.</p>
+   <div id="alerts" aria-live="polite"></div>
+  </section>
+ </aside>
+</div>
+<div class="footer">FitStreak · A student-built activity tracker concept · Your data stays in your browser</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='fitstreak_records_v1', GOAL='fitstreak_goal_v1';
+let records=load(), editing=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(records))}
+function isoToday(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function dateObj(s){return new Date(s+'T12:00:00')}
+function dayDiff(a,b){return Math.floor((dateObj(a)-dateObj(b))/86400000)}
+function recent(r){const diff=dayDiff(isoToday(),r.date);return diff>=0&&diff<7}
+function weekRecords(){return records.filter(recent)}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function goalValue(){const n=Number($('goal').value);return Number.isFinite(n)&&n>0?Math.min(n,10080):300}
+function render(){
+ const wr=weekRecords(),total=wr.reduce((a,r)=>a+r.minutes,0),days=new Set(wr.map(r=>r.date)).size,g=goalValue(),pct=Math.min(100,Math.round(total/g*100));
+ $('total').textContent=total;$('days').textContent=days+' / 7';$('goalStat').textContent=g;$('percent').textContent=pct+'%';$('remaining').textContent=Math.max(0,g-total)+' min to go';
+ $('progressBar').style.width=pct+'%';$('progressText').textContent=total+' of '+g+' min';$('progressPct').textContent=pct+'%';
+ renderChart(wr);renderAlerts(wr,total,g,days);renderRecords();
+}
+function renderChart(wr){
+ const types=['Walking','Running','Cycling','Sports','Dancing','Yoga','Swimming','Other'];let sums=types.map(t=>({t,n:wr.filter(r=>r.activity===t).reduce((a,r)=>a+r.minutes,0)})).filter(x=>x.n>0);
+ if(!sums.length){$('chart').innerHTML='<div class="empty" style="width:100%;align-self:center">Your activity chart will appear here.</div>';return}
+ const max=Math.max(...sums.map(x=>x.n));$('chart').innerHTML=sums.map(x=>`<div class="barcol" title="${safe(x.t)}: ${x.n} min"><small>${x.n}</small><div class="barfill" style="height:${Math.max(4,x.n/max*95)}%"></div><b>${safe(x.t.slice(0,5))}</b></div>`).join('');
+}
+function renderAlerts(wr,total,g,days){
+ const today=isoToday(),sorted=records.map(r=>r.date).sort().reverse(),last=sorted[0];let messages=[];
+ if(!last||dayDiff(today,last)>=3)messages.push({w:true,t:'No activity logged for 3 days. If you feel ready, take a gentle movement break today.'});
+ const left=Math.max(0,g-total);messages.push({w:left>0,t:left===0?'Weekly goal reached. Great consistency!':`You are ${left} active minutes short of this week’s goal. Spread movement across the remaining days, at a comfortable pace.`});
+ if(days===0&&last&&dayDiff(today,last)<3)messages.push({w:false,t:'Your seven-day activity summary will update as you add entries.'});
+ $('alerts').innerHTML=messages.map(m=>`<div class="alert ${m.w?'warn':''}">${m.t}</div>`).join('');
+}
+function renderRecords(){
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').value,from=$('from').value,to=$('to').value;
+ const list=[...records].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created).filter(r=>(!q||r.activity.toLowerCase().includes(q))&&(f==='all'||r.activity===f)&&(!from||r.date>=from)&&(!to||r.date<=to));
+ $('records').innerHTML=list.length?list.map(r=>`<div class="record"><div><strong>${safe(r.activity)} · ${r.minutes} min</strong><small>${r.date} · Energy ${r.energy}/5</small></div><div class="actions"><button class="btn secondary small" onclick="editRecord('${r.id}')">Edit</button><button class="btn danger small" onclick="deleteRecord('${r.id}')">Delete</button></div></div>`).join(''):'<div class="empty">No matching records. Try changing your search or date filter.</div>';
+}
+$('activityForm').addEventListener('submit',e=>{
+ e.preventDefault();const date=$('date').value,activity=$('activity').value,minutes=Number($('minutes').value),energy=Number($('energy').value);
+ if(!date||!activity||!Number.isInteger(minutes)||minutes<1||minutes>1440||!Number.isInteger(energy)||energy<1||energy>5){alert('Please enter a valid date, activity, positive minutes (up to 1440), and energy rating from 1 to 5.');return}
+ if(date>isoToday()){alert('Please choose today or an earlier date.');return}
+ if(editing){const r=records.find(x=>x.id===editing);if(r)Object.assign(r,{date,activity,minutes,energy})}
+ else records.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date,activity,minutes,energy,created:Date.now()});
+ persist();resetForm();render();
+});
+function resetForm(){editing=null;$('activityForm').reset();$('date').value=isoToday();$('formTitle').textContent='＋ Add an activity';$('saveBtn').textContent='Save activity';$('cancelEdit').hidden=true}
+window.editRecord=id=>{const r=records.find(x=>x.id===id);if(!r)return;editing=id;$('date').value=r.date;$('activity').value=r.activity;$('minutes').value=r.minutes;$('energy').value=r.energy;$('formTitle').textContent='✎ Edit activity';$('saveBtn').textContent='Update activity';$('cancelEdit').hidden=false;window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteRecord=id=>{if(confirm('Delete this activity record?')){records=records.filter(r=>r.id!==id);persist();if(editing===id)resetForm();render()}};
+$('cancelEdit').onclick=resetForm;
+$('goal').value=localStorage.getItem(GOAL)||'300';
+$('goal').addEventListener('change',()=>{let n=Number($('goal').value);if(!Number.isInteger(n)||n<1||n>10080){alert('Enter a weekly goal from 1 to 10080 minutes.');$('goal').value=localStorage.getItem(GOAL)||'300';return}localStorage.setItem(GOAL,String(n));render()});
+['search','filter','from','to'].forEach(id=>$(id).addEventListener('input',renderRecords));
+$('date').value=isoToday();render();
+</script>
+</body></html>
